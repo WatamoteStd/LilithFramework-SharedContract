@@ -20,13 +20,17 @@ jobs:
           10.0.x
       
     - name: Restore dependencies
+      working-directory: src
       run: dotnet restore
 
     - name: Build
+      working-directory: src
       run: dotnet build -c Release --no-restore
 
     - name: Pack
+      working-directory: src
       run: dotnet pack -c Release --no-build -o ./nupkg
 
     - name: Publish to GitHub Packages
+      working-directory: src
       run: dotnet nuget push ./nupkg/*.nupkg --source "https://nuget.pkg.github.com/WatamoteStd/index.json" --api-key ${{ secrets.NUGET_TOKEN }} --skip-duplicate

@@ -7,7 +7,8 @@
     
     <!-- NuGet -->
     <PackageId>LilithFramework.SharedContract</PackageId>
-    <Version>0.0.0.1</Version>
+    <VersionPrefix>0.0.0.1</VersionPrefix>
+    <VersionSuffix Condition="'$(GITHUB_RUN_NUMBER)' != ''">build$(GITHUB_RUN_NUMBER)</VersionSuffix>
     <Authors>WatamoteStd</Authors>
     <Description>Shared contracts and DTOs for LilithFramework MOBA backend.</Description>
     <RepositoryUrl>https://github.com/WatamoteStd/LilithFramework-SharedContract</RepositoryUrl>
